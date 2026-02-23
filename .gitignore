@@ -1,0 +1,33 @@
+# ============================================================================
+# .gitignore for Terraform projects
+# ============================================================================
+
+# Local .terraform directories (downloaded providers, modules)
+**/.terraform/*
+
+# .tfstate files (state should NEVER be in git — it contains secrets!)
+# In Level 2, state moves to S3. But even then, never commit it.
+*.tfstate
+*.tfstate.*
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Lock file — DO commit this (pins exact provider versions for reproducibility)
+# !.terraform.lock.hcl   ← uncomment this line if you're NOT committing lock files
+
+# Override files (used for local testing, not for production)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# CLI configuration files
+.terraformrc
+terraform.rc
+
+# tfvars files may contain sensitive data (passwords, tokens)
+# For learning purposes we commit terraform.tfvars, but in production
+# you'd add *.tfvars here and use environment variables instead.
+# *.tfvars
